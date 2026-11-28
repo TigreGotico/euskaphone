@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.22a3](https://github.com/TigreGotico/euskaphone/tree/0.3.22a3) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a2...0.3.22a3)
+
+**Merged pull requests:**
+
+- ci: add the informational docs standard check [\#166](https://github.com/TigreGotico/euskaphone/pull/166) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.22a2](https://github.com/TigreGotico/euskaphone/tree/0.3.22a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a1...0.3.22a2)
@@ -352,10 +360,6 @@
 ## [0.2.5a1](https://github.com/TigreGotico/euskaphone/tree/0.2.5a1) (2026-11-09)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.2.4a3...0.2.5a1)
-
-**Merged pull requests:**
-
-- fix: hold the registered lexicon in the lect engine, not the process registry [\#38](https://github.com/TigreGotico/euskaphone/pull/38) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.4a3](https://github.com/TigreGotico/euskaphone/tree/0.2.4a3) (2026-11-06)
 
