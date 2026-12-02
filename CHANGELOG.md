@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.22a4](https://github.com/TigreGotico/euskaphone/tree/0.3.22a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a3...0.3.22a4)
+
+**Merged pull requests:**
+
+- ci: release on a merged fork pull request too \(pull\_request\_target\) [\#164](https://github.com/TigreGotico/euskaphone/pull/164) ([goldyfruit](https://github.com/goldyfruit))
+
 ## [0.3.22a3](https://github.com/TigreGotico/euskaphone/tree/0.3.22a3) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a2...0.3.22a3)
@@ -354,8 +362,6 @@
 
 - chore: drop the opm.g2p entry point [\#44](https://github.com/TigreGotico/euskaphone/pull/44) ([JarbasAl](https://github.com/JarbasAl))
 - fix: expand an abbreviation only with its period [\#43](https://github.com/TigreGotico/euskaphone/pull/43) ([JarbasAl](https://github.com/JarbasAl))
-- fix: drop ee from the English digraph signal [\#41](https://github.com/TigreGotico/euskaphone/pull/41) ([JarbasAl](https://github.com/JarbasAl))
-- fix: default contact to none, so code-switching is opt-in [\#40](https://github.com/TigreGotico/euskaphone/pull/40) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.5a1](https://github.com/TigreGotico/euskaphone/tree/0.2.5a1) (2026-11-09)
 
