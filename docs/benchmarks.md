@@ -44,17 +44,22 @@ orthography2ipa `eu` on the same words.
 
 ```
 n = 20115 (full set)
-euskaphone contact=none     PER = 0.1147   word accuracy = 0.2802
-euskaphone contact=auto     PER = 0.1271   word accuracy = 0.2656
+euskaphone contact=none     PER = 0.1146   word accuracy = 0.2802
+euskaphone contact=auto     PER = 0.1171   word accuracy = 0.2756
 orthography2ipa eu (bare)   PER = 0.1146   word accuracy = 0.2802
 ```
+
+The raw output of each run is in
+[`benchmarks/wikipron-contact-none.txt`](../benchmarks/wikipron-contact-none.txt) and
+[`benchmarks/wikipron-contact-auto.txt`](../benchmarks/wikipron-contact-auto.txt).
+They come from `python scripts/benchmark.py --wikipron PATH --contact none` and
+`--contact auto`, where `PATH` is the WikiPron `eus_latn` broad file of 20,115 entries.
 
 WikiPron writes no spirants either, and the scorer does not strip them.
 The eu spec writes the spirant allophones `β ð ɣ` of `/b d g/`
 (`laβes̻omoroɾik` against WikiPron `labes̻omoroɾik`), and each one counts as
-an error. With `β ð ɣ` folded to `b d ɡ` in the bare orthography2ipa output,
-the same 20,115 rows score PER = 0.0749 and word accuracy = 0.4563. The
-difference between the two figures is notation, not accuracy.
+an error. Part of the PER is therefore notation, not accuracy. No result file
+holds the score with `β ð ɣ` folded to `b d ɡ`.
 
 `contact="auto"` routes native words with a foreign look to the Spanish,
 French or English lattice. On this list it costs more than it gains, so the
