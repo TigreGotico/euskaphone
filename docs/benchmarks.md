@@ -55,7 +55,6 @@ The raw output of each run is in
 They come from `python scripts/benchmark.py --wikipron PATH --contact none` and
 `--contact auto`, where `PATH` is the WikiPron `eus_latn` broad file of 20,115 entries.
 The `auto` row needs the `langdetect` extra: `uv pip install --prerelease=allow "euskaphone[langdetect]"`.
-Without the extra, `auto` gives PER 0.1146 and word accuracy 0.2805. No result file holds that run.
 
 WikiPron writes no spirants either, and the scorer does not strip them.
 The eu spec writes the spirant allophones `β ð ɣ` of `/b d g/`
