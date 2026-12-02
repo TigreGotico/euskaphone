@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.22a5](https://github.com/TigreGotico/euskaphone/tree/0.3.22a5) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a4...0.3.22a5)
+
+**Merged pull requests:**
+
+- ci: run build tests on push to dev [\#168](https://github.com/TigreGotico/euskaphone/pull/168) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.22a4](https://github.com/TigreGotico/euskaphone/tree/0.3.22a4) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a3...0.3.22a4)
@@ -361,7 +369,6 @@
 **Merged pull requests:**
 
 - chore: drop the opm.g2p entry point [\#44](https://github.com/TigreGotico/euskaphone/pull/44) ([JarbasAl](https://github.com/JarbasAl))
-- fix: expand an abbreviation only with its period [\#43](https://github.com/TigreGotico/euskaphone/pull/43) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.5a1](https://github.com/TigreGotico/euskaphone/tree/0.2.5a1) (2026-11-09)
 
