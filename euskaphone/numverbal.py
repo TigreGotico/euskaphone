@@ -19,7 +19,7 @@ from __future__ import annotations
 from typing import Optional
 
 from euskaphone.deprecation import warn_deprecated
-from euskaphone.number_utils import _SPEC_KEYS, DIALECTS, BasqueNumberParser
+from euskaphone.number_utils import _parser
 
 _VOWELS = "aeiouAEIOU"
 
@@ -31,19 +31,13 @@ _REPLACEMENT = {
 }
 
 
-def _safe(dialect: str) -> str:
-    """Fold an arbitrary dialect/lect string onto a code the composer knows."""
-    dialect = _SPEC_KEYS.get(dialect, dialect)
-    return dialect if dialect in DIALECTS else "eu"
-
-
 def spell_token(token: str, dialect: str = "eu") -> Optional[str]:
     """Spell a numeric *token* (``"5"``, ``"7,3"``, ``"-4"``) as words, or None.
 
     Delegates to the composer's own token reader so decimals (``koma``) and the
     negative sign are handled the same way everywhere.
     """
-    return BasqueNumberParser(_safe(dialect)).pronounce_token(token)
+    return _parser(dialect).pronounce_token(token)
 
 
 def spell_cardinal(n: int, dialect: str = "eu") -> str:
@@ -56,12 +50,12 @@ def spell_cardinal(n: int, dialect: str = "eu") -> str:
 
 
 def _spell_cardinal(n: int, dialect: str = "eu") -> str:
-    return BasqueNumberParser(_safe(dialect)).cardinal(n)
+    return _parser(dialect).cardinal(n)
 
 
 def spell_ordinal(n: int, dialect: str = "eu") -> str:
     """Spell integer *n* as a Basque ordinal (``14`` → ``hamalaugarren``)."""
-    return BasqueNumberParser(_safe(dialect)).ordinal(n)
+    return _parser(dialect).ordinal(n)
 
 
 def inessive(word: str) -> str:
