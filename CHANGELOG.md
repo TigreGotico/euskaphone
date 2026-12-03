@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.22a7](https://github.com/TigreGotico/euskaphone/tree/0.3.22a7) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a6...0.3.22a7)
+
+**Merged pull requests:**
+
+- refactor: simplify the engine code [\#173](https://github.com/TigreGotico/euskaphone/pull/173) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.22a6](https://github.com/TigreGotico/euskaphone/tree/0.3.22a6) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a5...0.3.22a6)
