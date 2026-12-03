@@ -103,7 +103,7 @@ class MarkovLangDetector:
         ``None`` when markovonnx or a model file is missing."""
         try:
             from markovonnx import MarkovChain
-        except ImportError:
+        except Exception:  # a broken onnxruntime raises OSError or RuntimeError
             return None
         models = {}
         for lang in LANGS:
@@ -116,7 +116,7 @@ class MarkovLangDetector:
                     models[lang] = MarkovChain.load(str(plain))
                 else:
                     return None
-            except (OSError, ValueError):
+            except Exception:  # a damaged model must fall back; markovonnx and gzip raise many types
                 return None
         return cls(models)
 
