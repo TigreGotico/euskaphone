@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.22a6](https://github.com/TigreGotico/euskaphone/tree/0.3.22a6) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a5...0.3.22a6)
+
+**Merged pull requests:**
+
+- docs: point the WikiPron PER table at committed result files [\#171](https://github.com/TigreGotico/euskaphone/pull/171) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.22a5](https://github.com/TigreGotico/euskaphone/tree/0.3.22a5) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a4...0.3.22a5)
@@ -365,10 +373,6 @@
 ## [0.2.5a2](https://github.com/TigreGotico/euskaphone/tree/0.2.5a2) (2026-11-12)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.2.5a1...0.2.5a2)
-
-**Merged pull requests:**
-
-- chore: drop the opm.g2p entry point [\#44](https://github.com/TigreGotico/euskaphone/pull/44) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.5a1](https://github.com/TigreGotico/euskaphone/tree/0.2.5a1) (2026-11-09)
 
