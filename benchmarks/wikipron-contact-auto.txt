@@ -1,0 +1,13 @@
+== orthography2ipa eu gold (REGRESSION fixture, not accuracy) ==
+  eu-biscayan              n=20  PER=0.0000
+  eu-x-gipuzkoa            n=20  PER=0.0000
+  eu-x-lapurdi             n=20  PER=0.0000
+  eu-x-nafarra-beherea     n=20  PER=0.0000
+  eu-x-nafarra-garaia      n=20  PER=0.0000
+  eu-x-roncal              n=20  PER=0.0000
+  eu-x-zuberera            n=20  PER=0.0000
+  eu                       n=26  PER=0.0000
+== WikiPron eus_latn broad (INDEPENDENT accuracy, pure lattice) ==
+  euskaphone contact=auto          n=20115  PER=0.1171  word_acc=0.2756
+  orthography2ipa eu (bare)        n=20115  PER=0.1146  word_acc=0.2802
+  (proper-name/loan-heavy; multiple valid variants per entry; no lexicon -> this is a floor the lexicon hook raises)

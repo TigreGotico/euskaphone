@@ -1,5 +1,13 @@
 # Benchmarks
 
+<!-- agent-hint
+covers: which gold sets measure euskaphone, the figures they give and the commands that reproduce them
+source: scripts/benchmark.py, scripts/respell_gains.py
+generated: no
+verify: .venv/bin/python scripts/benchmark.py 2>/dev/null | awk '/PER=0.0000/{split($2,a,"=");n+=a[2]} END{print n}' | diff - <(grep -oP '\d+(?=-row Basque gold)' docs/benchmarks.md)
+see: lexicons.md, architecture.md
+-->
+
 Run: `python scripts/benchmark.py [--wikipron PATH] [--hitz] [--hitz-overlay] [--contact C]`.
 `--contact` sets the code-switch policy for the WikiPron and HiTZ runs. The
 default is `none`, the library default.
@@ -30,23 +38,29 @@ circular.
 
 ## 2. WikiPron `eus_latn` (broad), independent word gold
 
-Wiktionary-derived pronunciations, about 20k entries. WikiPron marks no
+[WikiPron](https://github.com/CUNY-CL/wikipron) holds Wiktionary-derived pronunciations, about 20k entries. WikiPron marks no
 stress, so stress is stripped from the hypothesis. The run also scores bare
 orthography2ipa `eu` on the same words.
 
 ```
 n = 20115 (full set)
-euskaphone contact=none     PER = 0.1147   word accuracy = 0.2802
-euskaphone contact=auto     PER = 0.1271   word accuracy = 0.2656
+euskaphone contact=none     PER = 0.1146   word accuracy = 0.2802
+euskaphone contact=auto     PER = 0.1171   word accuracy = 0.2756
 orthography2ipa eu (bare)   PER = 0.1146   word accuracy = 0.2802
 ```
+
+The raw output of each run is in
+[`benchmarks/wikipron-contact-none.txt`](../benchmarks/wikipron-contact-none.txt) and
+[`benchmarks/wikipron-contact-auto.txt`](../benchmarks/wikipron-contact-auto.txt).
+They come from `python scripts/benchmark.py --wikipron PATH --contact none` and
+`--contact auto`, where `PATH` is the WikiPron `eus_latn` broad file of 20,115 entries.
+The `auto` row needs the `langdetect` extra: `uv pip install --prerelease=allow "euskaphone[langdetect]"`.
 
 WikiPron writes no spirants either, and the scorer does not strip them.
 The eu spec writes the spirant allophones `β ð ɣ` of `/b d g/`
 (`laβes̻omoroɾik` against WikiPron `labes̻omoroɾik`), and each one counts as
-an error. With `β ð ɣ` folded to `b d ɡ` in the bare orthography2ipa output,
-the same 20,115 rows score PER = 0.0749 and word accuracy = 0.4563. The
-difference between the two figures is notation, not accuracy.
+an error. Part of the PER is therefore notation, not accuracy. No result file
+holds the score with `β ð ɣ` folded to `b d ɡ`.
 
 `contact="auto"` routes native words with a foreign look to the Spanish,
 French or English lattice. On this list it costs more than it gains, so the
@@ -59,7 +73,7 @@ raise.
 
 ## 3. HiTZ/EHU `wikipedia_basque_ipa`, independent cross-engine
 
-The University of the Basque Country (HiTZ) Wikipedia G2P gold, 836k
+The [University of the Basque Country (HiTZ) Wikipedia G2P gold](https://huggingface.co/datasets/HiTZ/wikipedia_basque_ipa), 836k
 sentences. The two engines use different conventions (HiTZ `ʂ` for the
 coronal sibilants, apostrophe stress), so the comparison folds
 `{s̺,s̻,ʂ}→s`, `{ts̺,ts̻,tʂ}→ts` and strips stress before scoring.
@@ -122,4 +136,4 @@ numerals, and code-switch nativization, over a lattice shared across the
 Iberian family.
 
 ---
-[← Architecture](architecture.md) · [Home](../README.md)
+[← Architecture](architecture.md) · [Index](index.md)

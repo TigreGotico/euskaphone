@@ -1,64 +1,40 @@
-"""Dialect registry: resolve dialect names to orthography2ipa Basque lects.
+"""Dialect registry: names and codes to orthography2ipa Basque lects.
 
-A euskaphone dialect *is* an orthography2ipa Basque lect spec. The canonical
-set is therefore the eight ``eu`` specs orthography2ipa ships
-(:func:`orthography2ipa.available_codes`), reachable by their BCP-47 codes:
+The canonical set is the eight ``eu`` specs of orthography2ipa
+(``eu``, ``eu-x-bizkaiera``, ``eu-x-gipuzkera``, ``eu-x-lapurtera``,
+``eu-x-nafarra-garaia``, ``eu-x-nafarra-beherea``, ``eu-x-zuberera``,
+``eu-x-erronkariera``). Each also has aliases such as ``souletin`` or
+``biscayan``. Matching ignores case and trailing subtags.
 
-    ``eu``                    Standard Batua (default)
-    ``eu-x-bizkaiera``        Biscayan   (Bizkaiera / Biscayan)
-    ``eu-x-gipuzkera``        Gipuzkoan  (Gipuzkera / Guipuzcoan)
-    ``eu-x-lapurtera``        Lapurdian  (Lapurtera / Labourdin)
-    ``eu-x-nafarra-garaia``   High Navarrese  (Nafarrera / Alto Navarro)
-    ``eu-x-nafarra-beherea``  Low Navarrese   (Behe-Nafarrera / Bajo Navarro)
-    ``eu-x-zuberera``         Souletin   (Zuberera / Souletin / Xiberotarra)
-    ``eu-x-erronkariera``     Roncalese  (Erronkariera / Roncalés, †)
-
-Every dialect is also reachable by a human-readable alias, so a caller can say
-``dialect="souletin"`` or ``dialect="biscayan"`` instead of the private-use
-code. Resolution is case-insensitive and tolerant of trailing subtags
-(``eu-x-unknown`` → ``eu``).
-
-    >>> from euskaphone.registry import resolve_lect, list_dialects
+    >>> from euskaphone.registry import resolve_lect
     >>> resolve_lect("souletin")
     'eu-x-zuberera'
-    >>> resolve_lect("batua")
-    'eu'
-    >>> resolve_lect("biscayan") in list_dialects()
-    True
 """
 from __future__ import annotations
 
+import functools
+import warnings
 from typing import Dict, List
 
+from linguatag import closest_lang, lang_matches, parse_tag, standardize_lang
 from orthography2ipa import available_codes, resolve
 
-#: Basque-family lect prefixes orthography2ipa ships.
-_EU_PREFIXES = ("eu", "eu-")
+from euskaphone.version import VERSION_MAJOR
 
 #: The default dialect: Standard Basque (Euskara Batua).
 DEFAULT_DIALECT = "eu"
 
 
-def _canonical_codes() -> List[str]:
-    return sorted(
-        c for c in available_codes()
-        if c == "eu" or c.startswith("eu-")
-    )
+_CANONICAL: List[str] = sorted(
+    c for c in available_codes() if parse_tag(c).language == "eu")
 
 
-_CANONICAL: List[str] = _canonical_codes()
-
-
-#: Human-readable aliases → lect code, as this package documents the codes.
-#: Basque endonyms and the common English/Spanish/French exonyms all resolve to
-#: the same spec.
+#: Alias -> lect code, as documented.
 _NAMES: Dict[str, str] = {
     # Standard Basque
     "batua": "eu",
     "euskara-batua": "eu",
     "standard": "eu",
-    "eu-es": "eu",
-    "eu-fr": "eu",
     # Biscayan
     "bizkaiera": "eu-x-bizkaiera",
     "biscayan": "eu-x-bizkaiera",
@@ -96,19 +72,15 @@ _NAMES: Dict[str, str] = {
     "roncales": "eu-x-erronkariera",
 }
 
-#: Each documented lect code → the key orthography2ipa registers its spec under.
-#: orthography2ipa keeps the old key of a renamed spec as an exact alias, so
-#: ``resolve`` maps a documented code to the spec's key in every release.
+#: Documented lect code -> the key orthography2ipa registers its spec under.
+#: orthography2ipa keeps the old key of a renamed spec as an alias.
 _CODES: Dict[str, str] = {code: resolve(code) for code in _NAMES.values()}
 
 #: Human-readable aliases → the key orthography2ipa registers the spec under.
 _ALIASES: Dict[str, str] = {name: _CODES[code] for name, code in _NAMES.items()}
 
 
-#: Which geographic side of the Basque Country a dialect belongs to. Continental
-#: (Iparralde, France) dialects default their code-switch contact language to
-#: French; peninsular (Hegoalde, Spain) dialects default to Spanish. Standard
-#: Batua is peninsular-leaning in practice, so it defaults to Spanish.
+#: Iparralde lects default to French contact; the others default to Spanish.
 _CONTINENTAL = {
     _CODES["eu-x-lapurtera"],
     _CODES["eu-x-nafarra-beherea"],
@@ -117,48 +89,52 @@ _CONTINENTAL = {
 
 
 def normalize_dialect_code(name: str) -> str:
-    """Lower-case and trim a dialect name/code for lookup."""
+    """Deprecated: use :func:`resolve_lect`, or :func:`linguatag.standardize_lang`."""
+    warnings.warn(
+        "normalize_dialect_code() is deprecated; use linguatag.standardize_lang(). "
+        f"It will be removed in euskaphone {VERSION_MAJOR + 1}.0.0.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     return (name or "").strip().lower()
 
 
+@functools.lru_cache(maxsize=4096)
 def resolve_lect(dialect: str = DEFAULT_DIALECT) -> str:
-    """Resolve ``dialect`` (a code or a human-readable alias) to an eu lect code.
+    """Resolve a lect code or alias to an eu lect code; unresolved names give ``eu``.
 
-    Resolution order: exact canonical code (case-insensitive), then a code
-    this package documents, then an alias, then a progressive pop of trailing subtags (``eu-x-zuberera-foo`` →
-    ``eu-x-zuberera`` → ``eu``). An unresolved name falls back to ``eu``
-    (Standard Batua).
+    Matching tries a documented code, then an alias, dropping trailing subtags
+    one at a time, with and without a region before the lect
+    (``eu-FR-x-zuberera`` -> ``eu-x-zuberera``). Then the nearest canonical lect.
     """
-    key = normalize_dialect_code(dialect)
-    while key:
-        for code in _CANONICAL:
-            if code.lower() == key:
-                return code
-        if key in _CODES:
-            return _CODES[key]
-        if key in _ALIASES:
-            return _ALIASES[key]
-        if "-" not in key:
-            break
-        key = key.rsplit("-", 1)[0]
-    return DEFAULT_DIALECT
+    tag = standardize_lang((dialect or "").strip())
+    # A region before the private-use lect names no other lect, but would drop
+    # only after the lect, so match with and without it.
+    parts = tag.split("-")
+    candidates = [tag]
+    if (len(parts) > 3 and parts[2] == "x"
+            and (len(parts[1]) == 2 and parts[1].isalpha() or len(parts[1]) == 3 and parts[1].isdigit())):
+        candidates.append("-".join([parts[0], *parts[2:]]))
+    for candidate in candidates:
+        key = candidate
+        while key and key != DEFAULT_DIALECT:
+            if lect := _CODES.get(key) or _ALIASES.get(key):
+                return lect
+            if key in _CANONICAL:
+                return key
+            key = key.rpartition("-")[0]
+    return closest_lang(tag, _CANONICAL, lects="standard") or DEFAULT_DIALECT
 
 
 def is_supported(dialect: str) -> bool:
-    """Whether ``dialect`` names a Basque lect (not just the Batua fallback).
-
-    ``resolve_lect`` always falls back to ``eu``, so it cannot answer this; a
-    name is "supported" only if its language subtag is ``eu`` or it is a known
-    human-readable alias.
-    """
-    key = normalize_dialect_code(dialect)
-    if not key:
-        return False
-    return key.split("-", 1)[0] == "eu" or key in _ALIASES
+    """Whether ``dialect`` is Basque or a known alias; ``resolve_lect`` always
+    falls back to ``eu`` and cannot say."""
+    tag = standardize_lang((dialect or "").strip())
+    return tag in _ALIASES or lang_matches(tag, "eu")
 
 
 def list_dialects() -> List[str]:
-    """Every canonical dialect code (the eight orthography2ipa Basque specs)."""
+    """Every canonical dialect code."""
     return list(_CANONICAL)
 
 
@@ -173,8 +149,5 @@ def is_continental(lect: str) -> bool:
 
 
 def default_contact(lect: str) -> str:
-    """The default code-switch contact language for ``lect``.
-
-    Continental dialects embed French; peninsular dialects embed Spanish.
-    """
+    """``"fr"`` for continental lects, ``"es"`` otherwise."""
     return "fr" if is_continental(lect) else "es"
