@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a1](https://github.com/TigreGotico/euskaphone/tree/1.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a7...1.0.0a1)
+
+**Breaking changes:**
+
+- fix!: a tag that is not Basque raises ValueError [\#176](https://github.com/TigreGotico/euskaphone/pull/176) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.22a7](https://github.com/TigreGotico/euskaphone/tree/0.3.22a7) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a6...0.3.22a7)
@@ -364,7 +372,6 @@
 **Merged pull requests:**
 
 - fix: route code-switched words after normalization [\#50](https://github.com/TigreGotico/euskaphone/pull/50) ([JarbasAl](https://github.com/JarbasAl))
-- docs: explain the WikiPron PER as spirant notation, and th in Northern spelling [\#49](https://github.com/TigreGotico/euskaphone/pull/49) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.8a1](https://github.com/TigreGotico/euskaphone/tree/0.2.8a1) (2026-11-12)
 
