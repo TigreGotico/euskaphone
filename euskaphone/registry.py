@@ -101,11 +101,12 @@ def normalize_dialect_code(name: str) -> str:
 
 @functools.lru_cache(maxsize=4096)
 def resolve_lect(dialect: str = DEFAULT_DIALECT) -> str:
-    """Resolve a lect code or alias to an eu lect code; unresolved names give ``eu``.
+    """Resolve a lect code or alias to an eu lect code.
 
     Matching tries a documented code, then an alias, dropping trailing subtags
     one at a time, with and without a region before the lect
     (``eu-FR-x-zuberera`` -> ``eu-x-zuberera``). Then the nearest canonical lect.
+    A tag whose language is not Basque, and the empty string, raise ``ValueError``.
     """
     tag = standardize_lang((dialect or "").strip())
     # A region before the private-use lect names no other lect, but would drop
@@ -123,12 +124,15 @@ def resolve_lect(dialect: str = DEFAULT_DIALECT) -> str:
             if key in _CANONICAL:
                 return key
             key = key.rpartition("-")[0]
+    if not lang_matches(tag, "eu"):
+        raise ValueError(
+            f"{dialect!r} is not a Basque tag; supported lects: {', '.join(_CANONICAL)}")
     return closest_lang(tag, _CANONICAL, lects="standard") or DEFAULT_DIALECT
 
 
 def is_supported(dialect: str) -> bool:
-    """Whether ``dialect`` is Basque or a known alias; ``resolve_lect`` always
-    falls back to ``eu`` and cannot say."""
+    """Whether ``dialect`` is Basque or a known alias, that is, whether
+    ``resolve_lect`` accepts it."""
     tag = standardize_lang((dialect or "").strip())
     return tag in _ALIASES or lang_matches(tag, "eu")
 

@@ -18,7 +18,7 @@ from euskaphone.pitch_accent import (
     default_lexicon,
 )
 from euskaphone.registry import (
-    DEFAULT_DIALECT, dialect_aliases, is_supported as _is_supported,
+    DEFAULT_DIALECT, dialect_aliases, is_supported,
     list_dialects, resolve_lect,
 )
 
@@ -66,7 +66,7 @@ class EuskaPhonemizer:
     @staticmethod
     def is_supported(dialect: str) -> bool:
         """Whether ``dialect`` names a known Basque lect."""
-        return _is_supported(dialect)
+        return is_supported(dialect)
 
 
 __all__ = [
@@ -77,6 +77,7 @@ __all__ = [
     "list_dialects",
     "dialect_aliases",
     "resolve_lect",
+    "is_supported",
     "AccentClass",
     "PitchAccentLexicon",
     "default_lexicon",
