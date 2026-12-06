@@ -47,10 +47,14 @@ def test_a_documented_code_names_its_spec(code):
     assert resolve_lect(code.upper()) == resolve(code)
 
 
-def test_unknown_falls_back_to_batua():
-    assert resolve_lect("klingon") == "eu"
-    assert resolve_lect("") == "eu"
+def test_unknown_eu_subtag_falls_back_to_batua():
     assert resolve_lect("eu-x-unknown") == "eu"
+
+
+@pytest.mark.parametrize("tag", ["klingon", ""])
+def test_a_tag_that_is_not_basque_raises(tag):
+    with pytest.raises(ValueError):
+        resolve_lect(tag)
 
 
 def test_aliases_are_readonly_copy():

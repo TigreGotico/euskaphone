@@ -27,7 +27,7 @@ marks (Biscayan only, see [pitch_accent.md](pitch_accent.md)).
 
 ### `is_supported(dialect) -> bool`
 
-A static method. It tells whether `dialect` names a Basque lect, not the Batua fallback.
+A static method, also `euskaphone.is_supported`. It tells whether `dialect` names a Basque lect. Every entry that takes a dialect raises `ValueError` for a tag that is not Basque, so call `is_supported` first to test a tag.
 
 The signatures below come from `inspect`:
 
@@ -47,12 +47,12 @@ EuskaPhonemizer.is_supported("souletin"), EuskaPhonemizer.is_supported("xx")
 
 | function | returns |
 |----------|---------|
-| `resolve_lect(dialect="eu")` | the eu lect code a name resolves to (falls back to `eu`) |
+| `resolve_lect(dialect="eu")` | the eu lect code a name resolves to; raises `ValueError` for a tag that is not Basque and for an empty string |
 | `list_dialects()` | the eight canonical lect codes (see [dialects.md](dialects.md)) |
 | `dialect_aliases()` | the human-readable alias → code table (a copy) |
 | `is_continental(lect)` | whether `lect` is an Iparralde (France-side) dialect |
 | `default_contact(lect)` | `"fr"` for continental, `"es"` otherwise |
-| `is_supported(dialect)` | strict membership test |
+| `is_supported(dialect)` | whether `resolve_lect` accepts the tag |
 | `normalize_dialect_code(name)` | **deprecated**: the lower-cased and trimmed name; use `linguatag.standardize_lang`. It warns with the removal release |
 
 ## Numbers: `euskaphone.number_utils`

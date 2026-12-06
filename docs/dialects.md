@@ -44,7 +44,7 @@ resolve_lect("eu-x-lapurtera")
 **Sides.** *Hegoalde* (peninsular, Spain) dialects default their code-switch
 contact language to Spanish. *Iparralde* (continental, France) dialects
 default to French. Resolution is case-insensitive and takes the nearest lect,
-so an unknown `eu-x-*` falls back to Batua.
+so an unknown `eu-x-*` falls back to Batua. A tag whose language is not Basque raises `ValueError`.
 
 ```python
 from euskaphone.registry import default_contact

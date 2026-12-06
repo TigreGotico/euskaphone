@@ -64,10 +64,15 @@ def test_a_documented_code_keeps_its_lect_after_an_unnamed_subtag(code):
     assert resolve_lect(f"{code}-x-foo") == _CODES[code]
 
 
-@pytest.mark.parametrize("tag", ["eu-x-nafarra-foo", "eu-x-unknown-foo", "eu-ES-x-foo", "es-x-foo"])
+@pytest.mark.parametrize("tag", ["eu-x-nafarra-foo", "eu-x-unknown-foo", "eu-ES-x-foo"])
 def test_a_tag_that_truncation_leaves_unnamed_takes_the_nearest_lect(tag):
     nearest = closest_lang(standardize_lang(tag), list_dialects(), lects="standard")
     assert resolve_lect(tag) == (nearest or "eu")
+
+
+def test_a_private_use_lect_of_another_language_raises():
+    with pytest.raises(ValueError):
+        resolve_lect("es-x-foo")
 
 
 def test_resolve_lect_is_cached():
