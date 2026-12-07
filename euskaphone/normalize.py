@@ -44,7 +44,7 @@ import importlib
 import re
 
 import text2spoken
-from text2spoken import InvalidLanguageTagError
+from text2spoken import InvalidParameterError
 
 from euskaphone.abbreviations import (_TRAILING, ABBREVIATIONS,
                                       read_left_abbreviations)
@@ -71,7 +71,7 @@ def text2spoken_tag(dialect: str = DEFAULT_DIALECT) -> str:
     lect = resolve_lect(dialect)
     try:
         text2spoken.supports(lect)
-    except InvalidLanguageTagError:
+    except InvalidParameterError:
         return DEFAULT_DIALECT
     return lect
 

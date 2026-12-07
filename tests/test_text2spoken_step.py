@@ -11,7 +11,7 @@ import warnings
 
 import pytest
 import text2spoken
-from text2spoken import InvalidLanguageTagError
+from text2spoken import InvalidParameterError
 
 from euskaphone import normalize
 from euskaphone.lattice_core import phonemize
@@ -89,7 +89,7 @@ def test_each_lect_reaches_text2spoken_as_itself(lect):
 
 def test_a_lect_text2spoken_refuses_reads_as_eu(monkeypatch):
     def refuse(tag):
-        raise InvalidLanguageTagError(tag)
+        raise InvalidParameterError(tag)
 
     monkeypatch.setattr(text2spoken, "supports", refuse)
     normalize.text2spoken_tag.cache_clear()
