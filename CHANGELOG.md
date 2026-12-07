@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1a1](https://github.com/TigreGotico/euskaphone/tree/1.0.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/1.0.0a1...1.0.1a1)
+
+**Merged pull requests:**
+
+- fix: read a refused language tag with the error class that text2spoken raises [\#178](https://github.com/TigreGotico/euskaphone/pull/178) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.0a1](https://github.com/TigreGotico/euskaphone/tree/1.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.3.22a7...1.0.0a1)
@@ -357,10 +365,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.2.9a2...0.2.9a3)
 
-**Merged pull requests:**
-
-- test: pin the contact default of lattice\_core.phonemize to none [\#51](https://github.com/TigreGotico/euskaphone/pull/51) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.2.9a2](https://github.com/TigreGotico/euskaphone/tree/0.2.9a2) (2026-11-12)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.2.9a1...0.2.9a2)
@@ -368,10 +372,6 @@
 ## [0.2.9a1](https://github.com/TigreGotico/euskaphone/tree/0.2.9a1) (2026-11-12)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.2.8a1...0.2.9a1)
-
-**Merged pull requests:**
-
-- fix: route code-switched words after normalization [\#50](https://github.com/TigreGotico/euskaphone/pull/50) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.8a1](https://github.com/TigreGotico/euskaphone/tree/0.2.8a1) (2026-11-12)
 
