@@ -1,11 +1,4 @@
-"""A G2P wrapper for euskaphone with the orthography2ipa plugin shape.
-
-Exposes the euskaphone pipeline through ``transcribe``, ``transcribe_word`` and
-``language_codes``, so a caller can select a Basque dialect by language code.
-It is an engine built ON orthography2ipa, not a plugin discovered by it; the
-:class:`~euskaphone.EuskaPhonemizer` API remains the stable entry point and this
-class is the integration layer.
-"""
+"""An orthography2ipa-shaped G2P wrapper around :class:`~euskaphone.EuskaPhonemizer`."""
 from typing import List, Optional
 
 from orthography2ipa import WordContext
