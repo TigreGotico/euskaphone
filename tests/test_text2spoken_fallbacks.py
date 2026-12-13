@@ -59,7 +59,6 @@ def test_text2spoken_still_leaves_the_fallback_form(text, kept):
 # data/units.tsv (Araua 197). A sentence-final abbreviation keeps one period
 # (Araua 196 p.31).
 FALLBACK_READINGS = [
-    ("1garren", "lehenengo"),
     ("16garren postua", "hamaseigarren postua"),
     ("10garrena.", "hamargarrena."),
     ("10 000-20 000 lagun", "hamar mila-hogei mila lagun"),
@@ -126,6 +125,15 @@ def test_the_fallback_reads_what_text2spoken_leaves(text, spoken):
         assert normalize.normalize_text(text) == spoken
     # Text that is already spelled out comes through unchanged.
     assert normalize.normalize_text(spoken) == spoken
+
+
+def test_the_fallback_reads_first_as_either_form():
+    # Araua 18 p.116: the norm prefers neither "lehen" nor "lehenengo".
+    forms = {"lehen", "lehenengo"}
+    assert normalize.text2spoken_reading("1garren") not in forms
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        assert normalize.normalize_text("1garren") in forms
 
 
 # A writing that the norm marks as wrong, or that text2spoken does not read,
