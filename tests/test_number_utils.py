@@ -56,7 +56,6 @@ def test_cardinal(n, expected):
 
 
 @pytest.mark.parametrize("n,expected", [
-    (1, "lehenengo"),        # suppletive, no -garren
     (2, "bigarren"),
     (5, "bosgarren"),        # bost -> bos- (Araua 18, not *bostgarren)
     (10, "hamargarren"),
@@ -66,6 +65,11 @@ def test_cardinal(n, expected):
 ])
 def test_ordinal(n, expected):
     assert BasqueNumberParser("eu").ordinal(n) == expected
+
+
+def test_ordinal_first_takes_either_form():
+    # Araua 18 p.116: the norm prefers neither "lehen" nor "lehenengo".
+    assert BasqueNumberParser("eu").ordinal(1) in {"lehen", "lehenengo"}
 
 
 def test_negative_and_decimal():
