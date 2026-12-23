@@ -24,12 +24,11 @@ deprecated.
 Where the work lives
 --------------------
 The vigesimal (base-20) cardinal/ordinal composition is **not** reimplemented
-here. :class:`BasqueNumberParser` delegates it to ``ovos-number-parser``
-(:func:`ovos_number_parser.pronounce_number` /
-:func:`~ovos_number_parser.pronounce_ordinal` with ``lang="eu"``). That module
+here. :class:`BasqueNumberParser` delegates it to :func:`numtag.spell` with
+``lang="eu"``, and ``form="ordinal"`` for an ordinal. The numtag lexicon
 carries the Euskaltzaindia Araua 7 / Araua 18 cardinal and ordinal tables (the
 ``-ehun`` hundreds, the ``eta``-drop rule, the ``-garren`` ordinal suffix with
-the ``bost`` → ``bos`` drop, and magnitudes up to ``bilioi``).
+the ``bost`` → ``bos`` drop, and magnitudes up to ``trilioi``).
 
 euskaphone adds the layer that needs *orthographic context*:
 
@@ -38,7 +37,7 @@ euskaphone adds the layer that needs *orthographic context*:
 * **case-suffix attachment** — surfacing the declension ending the writer wrote
   (``1936ko`` → ``… hogeita hamaseiko``) onto the spelled numeral's final
   element;
-* **dialect selection** — the Lapurdian ``bortz`` series. ``ovos-number-parser``
+* **dialect selection** — the Lapurdian ``bortz`` series. ``numtag``
   has no dialect axis for ``eu``, so euskaphone applies the ``bost`` → ``bortz``
   substitution (Araua 7 point 3: ``bortz`` is attested in *some* northern
   varieties; Batua ``bost`` is kept everywhere else, "null beats wrong").
@@ -55,8 +54,8 @@ falls back to being read as a decimal point.
 from typing import List, Optional, Tuple
 import re
 
+from numtag import spell
 from orthography2ipa import resolve
-from ovos_number_parser import pronounce_number, pronounce_ordinal
 
 from euskaphone.deprecation import warn_deprecated
 from euskaphone.registry import resolve_lect
@@ -93,7 +92,7 @@ _MINUS_WORD = "minus"
 _ORDINAL_SUFFIX = "garren"
 
 #: Lapurdian ``bortz`` series (Araua 7 point 3). Applied as a whole-token
-#: substitution on the Batua forms ``ovos-number-parser`` returns; Batua
+#: substitution on the Batua forms ``numtag`` returns; Batua
 #: ``bost`` is kept for every other lect.
 _LAPURDIAN_SUBST = {
     "bost": "bortz",
@@ -104,7 +103,7 @@ _LAPURDIAN_SUBST = {
 }
 
 #: 0-9 spelled, for reading a decimal fraction digit by digit.
-_DIGIT_WORDS = {d: pronounce_number(d, "eu") for d in range(10)}
+_DIGIT_WORDS = {d: spell(d, "eu", first=True)[0].text for d in range(10)}
 
 #: A digit string grouped into thousands by periods (``1.000.000``, ``2.500``).
 _THOUSANDS_DOT = re.compile(r"^\d{1,3}(\.\d{3})+$")
@@ -122,7 +121,7 @@ def _apply_dialect(spelled: str, dialect: str) -> str:
 class BasqueNumberParser:
     """Spell an integer or numeric token into Basque words.
 
-    Cardinal and ordinal composition is delegated to ``ovos-number-parser``;
+    Cardinal and ordinal composition is delegated to ``numtag``;
     this class adds the euskaphone-domain layer (decimals from a written
     fraction string, clock times, dialect substitution, token handling).
 
@@ -143,11 +142,12 @@ class BasqueNumberParser:
     # -- public API ------------------------------------------------------
     def cardinal(self, n: int) -> str:
         """Spell integer *n* as a Basque cardinal."""
-        return _apply_dialect(pronounce_number(n, "eu"), self.dialect)
+        return _apply_dialect(spell(n, "eu", first=True)[0].text, self.dialect)
 
     def ordinal(self, n: int) -> str:
         """Spell integer *n* as a Basque ordinal (``-garren``)."""
-        return _apply_dialect(pronounce_ordinal(n, "eu"), self.dialect)
+        return _apply_dialect(
+            spell(n, "eu", form="ordinal", first=True)[0].text, self.dialect)
 
     def decimal(self, whole: int, frac: str) -> str:
         """Spell a decimal: whole part, ``koma``, then digit-by-digit frac.

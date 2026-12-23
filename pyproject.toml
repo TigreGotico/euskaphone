@@ -26,10 +26,10 @@ classifiers = [
 ]
 dependencies = [
     "linguatag>=0.13.1a1",
-    "orthography2ipa>=7.131.0a2",
     # BasqueNumberParser spells numbers with it: the fallbacks for the forms
     # that text2spoken leaves as written, and the deprecated number stage.
-    "ovos-number-parser>=0.6.0a1",
+    "numtag>=4.33.0a2",
+    "orthography2ipa>=7.131.0a2",
     # Reads numbers, dates, abbreviations, Roman numerals and units.
     "text2spoken[eu]>=0.0.2a297",
 ]

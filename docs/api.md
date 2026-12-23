@@ -83,8 +83,8 @@ currency or unit beside it: `€1,000,000` reads `milioi bat euro`.
 `numverbal.spell_ordinal(n, dialect="eu")` spell a numeric token and an ordinal through
 the same parser.
 
-Vigesimal cardinal/ordinal composition is delegated to `ovos-number-parser`
-(`pronounce_number` / `pronounce_ordinal`, `lang="eu"`). euskaphone keeps
+Vigesimal cardinal/ordinal composition is delegated to `numtag`
+(`spell(n, "eu")`, and `form="ordinal"` for an ordinal). euskaphone keeps
 only the orthographic layer: written-separator handling, case-suffix
 attachment and the Lapurdian `bortz` substitution.
 
