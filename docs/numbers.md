@@ -142,8 +142,8 @@ text2spoken reads the text. The currency beside the number then reads too:
 ## Where the composition lives
 
 text2spoken reads the numbers of running text. `BasqueNumberParser` delegates
-the vigesimal cardinal/ordinal composition to `ovos-number-parser`
-(`pronounce_number` / `pronounce_ordinal`, `lang="eu"`), which carries the
+the vigesimal cardinal/ordinal composition to `numtag`
+(`spell(n, "eu")`, and `form="ordinal"` for an ordinal), which carries the
 Euskaltzaindia **Araua 7** ("Zenbakien idazkeraz", cardinals: the `-ehun`
 hundreds, the `eta`-drop rule) and **Araua 18** ("Ordinalen … idazkera",
 ordinals: the `-garren` suffix, the `bost` → `bos` drop) tables. euskaphone

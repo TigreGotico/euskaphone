@@ -50,6 +50,8 @@ from euskaphone.registry import resolve_lect
     (1984, "mila bederatziehun eta laurogeita lau"),
     (1000000, "milioi bat"),
     (2000000, "bi milioi"),
+    (10**9, "mila milioi"),          # Araua 7: "mila milioi (miliar bat)"
+    (10**12, "bilioi bat"),
 ])
 def test_cardinal(n, expected):
     assert BasqueNumberParser("eu").cardinal(n) == expected
@@ -84,6 +86,10 @@ def test_lapurdian_bortz_series():
     assert p.cardinal(5) == "bortz"
     assert p.cardinal(15) == "hamabortz"
     assert p.cardinal(500) == "bortzehun"
+    assert p.cardinal(10015) == "hamar mila eta hamabortz"
+    assert p.ordinal(5) == "borzgarren"
+    assert p.ordinal(15) == "hamaborzgarren"
+    assert p.decimal(5, "05") == "bortz koma zero bortz"
 
 
 def test_peninsular_and_souletin_keep_bost():
