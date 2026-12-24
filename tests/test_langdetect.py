@@ -117,3 +117,19 @@ def test_mixed_sentence_phonemizes(monkeypatch):
     ph = EuskaPhonemizer()
     out = ph.phonemize_sentence("Madrilen ayuntamiento ikusi dut.", "eu")
     assert out and isinstance(out, str)
+
+
+@pytest.mark.parametrize("name", ["truncated", "corrupt_deflate", "empty_object", "list"])
+def test_from_dir_damaged_model_returns_none(tmp_path, name):
+    import gzip
+    from euskaphone.langdetect import _MODEL_DIR
+    good = (_MODEL_DIR / "eu.json.gz").read_bytes()
+    damaged = {
+        "truncated": good[:len(good) // 2],
+        "corrupt_deflate": good[:30] + bytes(b ^ 0xFF for b in good[30:60]) + good[60:],
+        "empty_object": gzip.compress(b"{}"),
+        "list": gzip.compress(b"[1,2]"),
+    }[name]
+    for lang in LANGS:
+        (tmp_path / f"{lang}.json.gz").write_bytes(damaged if lang == "eu" else good)
+    assert MarkovLangDetector.from_dir(tmp_path) is None

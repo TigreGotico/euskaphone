@@ -1,40 +1,18 @@
-"""Shipped Basque lexicons and the hooks that (de)register them.
+"""Shipped Basque lexicons and their registration hooks.
 
-euskaphone bundles two small, source-cited lexicons and registers them through
-:func:`euskaphone.register_lexicon`, one source per lect code, which the lect's
-engine holds in its ``Pipeline(lexicon=...)``. Both are word-keyed ``word<TAB>ipa`` tables
-under :data:`LEXICON_DIR`, validated at build time by
-``scripts/build_lexicons.py``.
+Both are ``word<TAB>ipa`` tables under :data:`LEXICON_DIR`, registered through
+:func:`euskaphone.register_lexicon` and validated by ``scripts/build_lexicons.py``.
 
-Toponym lexicon (``eu_toponyms.tsv``) — OPT-OUT
------------------------------------------------
-A curated seed of the most important Basque toponyms and respelled exonyms in
-their **Euskaltzaindia normative** forms (source: the Academy's onomastics
-database EODA, https://www.euskaltzaindia.eus/eoda, plus the Academy's exonym
-recommendations). For a regular normative spelling the IPA pins the Batua
-lattice reading of that spelling; foreign-spelled entries carry explicit
-adapted IPA. EODA is a query-only public service with no bulk-download endpoint
-and no open-data licence, so only the normative spellings — the Academy's
-official, non-copyrightable facts about place names — are transcribed, never any
-EODA content itself.
+``eu_toponyms.tsv`` (opt-out) holds Basque toponyms and exonyms in their
+Euskaltzaindia normative spellings (source: EODA, https://www.euskaltzaindia.eus/eoda;
+only the normative spellings are transcribed). It is registered for ``eu`` when
+no lexicon exists for that code, through euskaphone or the deprecated
+orthography2ipa process-wide API.
 
-This lexicon is registered for the standard ``eu`` code by default
-(:class:`euskaphone.EuskaPhonemizer` constructs with ``toponyms=True``); pass
-``toponyms=False`` to opt out. A caller's own :func:`euskaphone.register_lexicon`
-for ``eu`` always wins — the built-in is only registered when no lexicon is
-already registered for the code, through euskaphone or through
-orthography2ipa's deprecated process-wide API.
-
-HiTZ overlay (``eu_hitz_overlay.tsv``) — OPT-IN, benchmark-coupled
-------------------------------------------------------------------
-Proper nouns drawn from the HiTZ/EHU ``wikipedia_basque_ipa`` set. That set is
-also euskaphone's independent cross-engine benchmark, so folding any of it into
-a lexicon is **circular**: the model would be graded against data it memorised.
-The overlay is therefore opt-in (``lexicon="hitz"``) and the benchmark harness,
-when the overlay is active, excludes every benchmark row containing an overlay
-key (:func:`hitz_overlay_words`). Enabling the overlay trades a small
-proper-noun accuracy gain for the loss of those rows as an honest,
-independent signal — documented in ``docs/benchmarks.md``.
+``eu_hitz_overlay.tsv`` (opt-in, ``lexicon="hitz"``) holds proper nouns from the
+HiTZ/EHU ``wikipedia_basque_ipa`` set, which is also the cross-engine benchmark.
+The benchmark therefore excludes every row that contains an overlay key
+(:func:`hitz_overlay_words`).
 """
 from __future__ import annotations
 
@@ -54,7 +32,7 @@ BUILTIN_CODE = "eu"
 
 def _already_registered(code: str) -> bool:
     """Whether *code* already has a caller-registered lexicon (do not clobber)."""
-    from orthography2ipa.lexicon import lexicon_path
+    from orthography2ipa import lexicon_path
     from euskaphone.lattice_core import lexicon_source
     return lexicon_source(code) is not None or lexicon_path(code) is not None
 
@@ -93,7 +71,7 @@ def hitz_overlay_words() -> FrozenSet[str]:
     row whose text contains one of these words, so the overlay is never graded
     against the data it was drawn from.
     """
-    from orthography2ipa.lexicon import parse_lexicon_text
+    from orthography2ipa import parse_lexicon_text
     if not os.path.isfile(HITZ_OVERLAY_LEXICON):
         return frozenset()
     with open(HITZ_OVERLAY_LEXICON, encoding="utf-8") as fh:
