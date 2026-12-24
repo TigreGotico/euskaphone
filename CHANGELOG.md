@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2a2](https://github.com/TigreGotico/euskaphone/tree/1.0.2a2) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/euskaphone/compare/1.0.2a1...1.0.2a2)
+
+**Merged pull requests:**
+
+- refactor: spell Basque numbers with numtag [\#182](https://github.com/TigreGotico/euskaphone/pull/182) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.2a1](https://github.com/TigreGotico/euskaphone/tree/1.0.2a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/1.0.1a1...1.0.2a1)
@@ -364,10 +372,6 @@
 ## [0.2.9a4](https://github.com/TigreGotico/euskaphone/tree/0.2.9a4) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/euskaphone/compare/0.2.9a3...0.2.9a4)
-
-**Merged pull requests:**
-
-- docs: sync README and docs with dev [\#55](https://github.com/TigreGotico/euskaphone/pull/55) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.2.9a3](https://github.com/TigreGotico/euskaphone/tree/0.2.9a3) (2026-11-12)
 
